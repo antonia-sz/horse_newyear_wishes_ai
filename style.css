@@ -1,0 +1,944 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', '华文行楷', sans-serif;
+    background: linear-gradient(180deg, #8b0000 0%, #c41e3a 30%, #d4380d 60%, #8b0000 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 背景装饰层 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(ellipse at 50% 0%, rgba(255, 200, 100, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 10% 90%, rgba(255, 215, 0, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(255, 215, 0, 0.2) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 祥云背景 */
+.cloud-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.cloud {
+    position: absolute;
+    opacity: 0.15;
+    filter: blur(1px);
+}
+
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: linear-gradient(135deg, #ffd700, #ffaa00);
+    border-radius: 50%;
+}
+
+.cloud-1 {
+    top: 10%;
+    left: -5%;
+    animation: floatCloud 20s ease-in-out infinite;
+}
+
+.cloud-2 {
+    top: 30%;
+    right: -10%;
+    animation: floatCloud 25s ease-in-out infinite reverse;
+}
+
+.cloud-3 {
+    bottom: 20%;
+    left: 5%;
+    animation: floatCloud 22s ease-in-out infinite;
+}
+
+.cloud-4 {
+    bottom: 10%;
+    right: 5%;
+    animation: floatCloud 18s ease-in-out infinite reverse;
+}
+
+@keyframes floatCloud {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(30px) translateY(-20px); }
+}
+
+/* 首页样式 */
+.home-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.home-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 50% 30%, rgba(255, 215, 0, 0.3) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+/* 主标题容器 - 国潮风格 */
+.title-container {
+    position: relative;
+    margin-bottom: 50px;
+    padding: 30px 60px;
+}
+
+/* 装饰边框 */
+.title-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 3px solid transparent;
+    border-image: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700) 1;
+    opacity: 0.8;
+}
+
+/* 角落装饰 */
+.corner-decoration {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #ffd700;
+}
+
+.corner-tl { top: -5px; left: -5px; border-right: none; border-bottom: none; }
+.corner-tr { top: -5px; right: -5px; border-left: none; border-bottom: none; }
+.corner-bl { bottom: -5px; left: -5px; border-right: none; border-top: none; }
+.corner-br { bottom: -5px; right: -5px; border-left: none; border-top: none; }
+
+.main-title {
+    font-size: 3.2rem;
+    color: #ffd700;
+    text-shadow: 
+        3px 3px 0 #8b0000,
+        -1px -1px 0 #8b0000,
+        0 0 30px rgba(255, 215, 0, 0.8),
+        0 0 60px rgba(255, 215, 0, 0.4);
+    text-align: center;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 8px;
+    font-weight: bold;
+}
+
+@keyframes titleGlow {
+    from { 
+        text-shadow: 
+            3px 3px 0 #8b0000,
+            -1px -1px 0 #8b0000,
+            0 0 30px rgba(255, 215, 0, 0.8),
+            0 0 60px rgba(255, 215, 0, 0.4);
+    }
+    to { 
+        text-shadow: 
+            3px 3px 0 #8b0000,
+            -1px -1px 0 #8b0000,
+            0 0 50px rgba(255, 215, 0, 1),
+            0 0 100px rgba(255, 215, 0, 0.6);
+    }
+}
+
+/* 输入区域容器 - 国潮卡片风格 */
+.input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.9), rgba(180, 30, 30, 0.9));
+    padding: 40px 50px;
+    border-radius: 20px;
+    border: 2px solid #ffd700;
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.4),
+        inset 0 0 30px rgba(255, 215, 0, 0.1);
+}
+
+/* 输入框装饰边 */
+.input-container::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+.name-input {
+    width: 320px;
+    padding: 18px 30px;
+    font-size: 1.3rem;
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #fff8dc, #fffacd);
+    color: #8b0000;
+    text-align: center;
+    outline: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.name-input::placeholder {
+    color: #c41e3a;
+    opacity: 0.7;
+}
+
+.name-input:focus {
+    box-shadow: 
+        0 0 20px rgba(255, 215, 0, 0.8),
+        inset 0 2px 5px rgba(0, 0, 0, 0.1);
+    transform: scale(1.02);
+    border-color: #ffaa00;
+}
+
+.submit-btn {
+    padding: 18px 60px;
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700);
+    background-size: 200% 200%;
+    color: #8b0000;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 5px 20px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(255, 215, 0, 0.3);
+    animation: btnShine 3s ease-in-out infinite;
+    letter-spacing: 2px;
+}
+
+@keyframes btnShine {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+        0 8px 30px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(255, 215, 0, 0.6);
+}
+
+.submit-btn:active {
+    transform: translateY(0) scale(1);
+}
+
+/* 按钮加载状态 */
+.submit-btn.loading {
+    background: linear-gradient(135deg, #888, #666, #888);
+    background-size: 200% 200%;
+    cursor: not-allowed;
+    opacity: 0.9;
+    animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+    0%, 100% { 
+        background-position: 0% 50%;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 215, 0, 0.2);
+    }
+    50% { 
+        background-position: 100% 50%;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3), 0 0 40px rgba(255, 215, 0, 0.4);
+    }
+}
+
+/* 按钮准备就绪状态 */
+.submit-btn.ready {
+    background: linear-gradient(135deg, #52c41a, #73d13d, #52c41a);
+    background-size: 200% 200%;
+    animation: readyShine 1s ease-in-out infinite;
+    box-shadow: 
+        0 5px 20px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(82, 196, 26, 0.5);
+}
+
+@keyframes readyShine {
+    0%, 100% { 
+        background-position: 0% 50%;
+        transform: scale(1);
+    }
+    50% { 
+        background-position: 100% 50%;
+        transform: scale(1.02);
+    }
+}
+
+.submit-btn.ready:hover {
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 
+        0 8px 30px rgba(0, 0, 0, 0.4),
+        0 0 50px rgba(82, 196, 26, 0.7);
+}
+
+/* 祝福页面样式 */
+.wishes-page {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.wishes-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(ellipse at 50% 0%, rgba(255, 200, 100, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 10% 90%, rgba(255, 215, 0, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(255, 215, 0, 0.15) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.wishes-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 1;
+    padding: 30px;
+}
+
+/* 祝福页标题装饰 */
+.wishes-header::before {
+    content: '🎊';
+    position: absolute;
+    left: 50%;
+    top: -20px;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+.wishes-title {
+    font-size: 3rem;
+    color: #ffd700;
+    text-shadow: 
+        3px 3px 0 #8b0000,
+        0 0 30px rgba(255, 215, 0, 0.8);
+    margin-bottom: 15px;
+    letter-spacing: 5px;
+}
+
+.friend-name {
+    font-size: 2.2rem;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+    padding: 10px 30px;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+.wishes-container {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.wish-card {
+    background: linear-gradient(135deg, 
+        rgba(255, 250, 240, 0.98), 
+        rgba(255, 248, 220, 0.95),
+        rgba(255, 245, 200, 0.98));
+    border-radius: 15px;
+    padding: 25px 35px;
+    margin-bottom: 25px;
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.3),
+        inset 0 0 20px rgba(255, 215, 0, 0.1);
+    border: 2px solid #ffd700;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: slideIn 0.8s ease forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 卡片左侧装饰条 */
+.wish-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #ffd700, #ff8c00, #ffd700);
+}
+
+/* 卡片右侧福字 */
+.wish-card::after {
+    content: '福';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-15deg);
+    font-size: 4rem;
+    color: rgba(200, 30, 30, 0.08);
+    font-weight: bold;
+    font-family: 'KaiTi', '楷体', serif;
+}
+
+.wish-card:nth-child(1) { animation-delay: 0.2s; }
+.wish-card:nth-child(2) { animation-delay: 0.5s; }
+.wish-card:nth-child(3) { animation-delay: 0.8s; }
+.wish-card:nth-child(4) { animation-delay: 1.1s; }
+.wish-card:nth-child(5) { animation-delay: 1.4s; }
+.wish-card:nth-child(6) { animation-delay: 1.7s; }
+.wish-card:nth-child(7) { animation-delay: 2.0s; }
+.wish-card:nth-child(8) { animation-delay: 2.3s; }
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wish-text {
+    font-size: 1.4rem;
+    color: #8b0000;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+}
+
+.wish-emoji {
+    font-size: 2rem;
+    margin-right: 15px;
+}
+
+/* 装饰元素 - 灯笼 */
+.lantern {
+    position: fixed;
+    width: 60px;
+    height: 80px;
+    animation: swing 3s ease-in-out infinite;
+    z-index: 100;
+}
+
+.lantern-left {
+    top: -10px;
+    left: 30px;
+}
+
+.lantern-right {
+    top: -10px;
+    right: 30px;
+    animation-delay: 0.5s;
+}
+
+@keyframes swing {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.lantern-body {
+    width: 60px;
+    height: 70px;
+    background: linear-gradient(135deg, #ff4444, #cc0000);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+}
+
+.lantern-body::before {
+    content: '福';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.8rem;
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.lantern-top {
+    width: 30px;
+    height: 15px;
+    background: #ffd700;
+    margin: 0 auto;
+    border-radius: 5px 5px 0 0;
+}
+
+.lantern-line {
+    width: 2px;
+    height: 20px;
+    background: #ffd700;
+    margin: 0 auto;
+}
+
+.lantern-bottom {
+    width: 20px;
+    height: 25px;
+    background: linear-gradient(#ffd700, #ff8c00);
+    margin: 0 auto;
+    border-radius: 0 0 5px 5px;
+}
+
+.lantern-tassel {
+    width: 4px;
+    height: 30px;
+    background: linear-gradient(#ffd700, #ff4444);
+    margin: 0 auto;
+    border-radius: 0 0 2px 2px;
+}
+
+/* 烟花效果 - 增强版 */
+.firework {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* 烟花粒子 */
+.firework-particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    animation: particleExplode 1.2s ease-out forwards;
+}
+
+@keyframes particleExplode {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* 烟花尾迹 */
+.firework-trail {
+    position: fixed;
+    width: 3px;
+    height: 20px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+    animation: trailUp 0.8s ease-out forwards;
+}
+
+@keyframes trailUp {
+    0% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scaleY(0.1) translateY(-100px);
+    }
+}
+
+/* 烟花爆炸光晕 */
+.firework-glow {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 998;
+    animation: glowExpand 0.8s ease-out forwards;
+}
+
+@keyframes glowExpand {
+    0% {
+        transform: scale(0);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* 金色星星闪烁 */
+.sparkle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: #ffd700;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1001;
+    animation: sparkle 0.6s ease-out forwards;
+    box-shadow: 0 0 6px #ffd700, 0 0 12px #ffaa00;
+}
+
+@keyframes sparkle {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 飘落的装饰 */
+.falling-item {
+    position: fixed;
+    top: -50px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 50;
+    font-size: 2rem;
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+}
+
+@keyframes fall {
+    to {
+        top: 110vh;
+        transform: rotate(720deg);
+    }
+}
+
+/* 金币飘落 */
+.gold-coin {
+    position: fixed;
+    width: 25px;
+    height: 25px;
+    background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 51;
+    animation: coinFall linear forwards;
+    box-shadow: 
+        inset -3px -3px 5px rgba(0, 0, 0, 0.2),
+        0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.gold-coin::before {
+    content: '¥';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    color: #8b0000;
+    font-weight: bold;
+}
+
+@keyframes coinFall {
+    to {
+        top: 110vh;
+        transform: rotateY(1080deg);
+    }
+}
+
+/* 返回按钮 */
+.back-btn {
+    display: block;
+    width: 200px;
+    margin: 50px auto;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #ffd700, #ffaa00);
+    color: #8b0000;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.back-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+}
+
+/* 祥云装饰 SVG */
+.cloud-svg {
+    position: fixed;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cloud-svg-1 {
+    top: 5%;
+    left: -5%;
+    width: 300px;
+    animation: floatCloud 20s ease-in-out infinite;
+}
+
+.cloud-svg-2 {
+    top: 15%;
+    right: -8%;
+    width: 350px;
+    animation: floatCloud 25s ease-in-out infinite reverse;
+}
+
+.cloud-svg-3 {
+    bottom: 15%;
+    left: 2%;
+    width: 280px;
+    animation: floatCloud 22s ease-in-out infinite;
+}
+
+.cloud-svg-4 {
+    bottom: 5%;
+    right: 0%;
+    width: 320px;
+    animation: floatCloud 18s ease-in-out infinite reverse;
+}
+
+/* 分享弹窗 */
+.share-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.share-modal.show {
+    display: flex;
+}
+
+.share-modal-content {
+    background: linear-gradient(135deg, #8b0000, #c41e3a, #8b0000);
+    border: 3px solid #ffd700;
+    border-radius: 20px;
+    padding: 40px 50px;
+    text-align: center;
+    position: relative;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(255, 215, 0, 0.3),
+        inset 0 0 30px rgba(255, 215, 0, 0.1);
+    animation: popIn 0.4s ease;
+    max-width: 90%;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* 弹窗装饰边框 */
+.share-modal-content::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+/* 弹窗顶部装饰 */
+.share-modal-content::after {
+    content: '🧧';
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.share-modal-title {
+    font-size: 1.8rem;
+    color: #ffd700;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+.share-url {
+    background: rgba(255, 255, 255, 0.95);
+    color: #8b0000;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+    display: inline-block;
+    border: 2px solid #ffd700;
+}
+
+.share-btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700);
+    background-size: 200% 200%;
+    color: #8b0000;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    animation: btnShine 3s ease-in-out infinite;
+    margin: 0 10px;
+}
+
+.share-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+}
+
+.share-btn.copied {
+    background: linear-gradient(135deg, #52c41a, #73d13d);
+    animation: none;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #ffd700;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.close-modal-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 1.8rem;
+        letter-spacing: 4px;
+    }
+    .share-modal-content {
+        padding: 30px 25px;
+    }
+    .share-modal-title {
+        font-size: 1.4rem;
+    }
+    .share-url {
+        font-size: 1rem;
+        padding: 10px 15px;
+    }
+    .share-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+    .title-container {
+        padding: 20px 30px;
+    }
+    .input-container {
+        padding: 30px 25px;
+    }
+    .name-input {
+        width: 250px;
+        padding: 15px 20px;
+    }
+    .submit-btn {
+        padding: 15px 40px;
+        font-size: 1.2rem;
+    }
+    .wishes-title {
+        font-size: 1.8rem;
+    }
+    .friend-name {
+        font-size: 1.5rem;
+    }
+    .wish-text {
+        font-size: 1.1rem;
+    }
+    .wish-card {
+        padding: 20px 25px;
+    }
+    .lantern {
+        width: 40px;
+        height: 60px;
+    }
+    .lantern-body {
+        width: 40px;
+        height: 50px;
+    }
+    .lantern-body::before {
+        font-size: 1.2rem;
+    }
+    .cloud-svg {
+        display: none;
+    }
+}

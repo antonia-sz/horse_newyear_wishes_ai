@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新年祝福</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 祥云装饰 SVG -->
+    <svg class="cloud-svg cloud-svg-1" viewBox="0 0 200 100" fill="none">
+        <path d="M20,80 Q30,40 60,50 Q80,20 110,40 Q140,10 160,35 Q190,25 195,60 Q200,90 170,85 Q140,95 100,85 Q60,95 30,85 Q0,90 20,80 Z" fill="url(#goldGrad1)"/>
+        <defs><linearGradient id="goldGrad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffd700"/><stop offset="100%" style="stop-color:#ff8c00"/></linearGradient></defs>
+    </svg>
+    <svg class="cloud-svg cloud-svg-2" viewBox="0 0 200 100" fill="none">
+        <path d="M20,80 Q30,40 60,50 Q80,20 110,40 Q140,10 160,35 Q190,25 195,60 Q200,90 170,85 Q140,95 100,85 Q60,95 30,85 Q0,90 20,80 Z" fill="url(#goldGrad2)"/>
+        <defs><linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffd700"/><stop offset="100%" style="stop-color:#ff8c00"/></linearGradient></defs>
+    </svg>
+    <svg class="cloud-svg cloud-svg-3" viewBox="0 0 200 100" fill="none">
+        <path d="M20,80 Q30,40 60,50 Q80,20 110,40 Q140,10 160,35 Q190,25 195,60 Q200,90 170,85 Q140,95 100,85 Q60,95 30,85 Q0,90 20,80 Z" fill="url(#goldGrad3)"/>
+        <defs><linearGradient id="goldGrad3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffd700"/><stop offset="100%" style="stop-color:#ff8c00"/></linearGradient></defs>
+    </svg>
+    <svg class="cloud-svg cloud-svg-4" viewBox="0 0 200 100" fill="none">
+        <path d="M20,80 Q30,40 60,50 Q80,20 110,40 Q140,10 160,35 Q190,25 195,60 Q200,90 170,85 Q140,95 100,85 Q60,95 30,85 Q0,90 20,80 Z" fill="url(#goldGrad4)"/>
+        <defs><linearGradient id="goldGrad4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffd700"/><stop offset="100%" style="stop-color:#ff8c00"/></linearGradient></defs>
+    </svg>
+
+    <!-- 灯笼装饰 -->
+    <div class="lantern lantern-left">
+        <div class="lantern-line"></div>
+        <div class="lantern-top"></div>
+        <div class="lantern-body"></div>
+        <div class="lantern-bottom"></div>
+        <div class="lantern-tassel"></div>
+    </div>
+    <div class="lantern lantern-right">
+        <div class="lantern-line"></div>
+        <div class="lantern-top"></div>
+        <div class="lantern-body"></div>
+        <div class="lantern-bottom"></div>
+        <div class="lantern-tassel"></div>
+    </div>
+
+    <!-- 首页 -->
+    <div class="home-page" id="homePage">
+        <div class="title-container">
+            <div class="corner-decoration corner-tl"></div>
+            <div class="corner-decoration corner-tr"></div>
+            <div class="corner-decoration corner-bl"></div>
+            <div class="corner-decoration corner-br"></div>
+            <h1 class="main-title">antonia祝你新年快乐</h1>
+        </div>
+        <div class="input-container">
+            <input type="text" class="name-input" id="nameInput" placeholder="请输入你的名字">
+            <button class="submit-btn" id="submitBtn">🎊 送出祝福 🎊</button>
+        </div>
+    </div>
+
+    <!-- 祝福页面 -->
+    <div class="wishes-page" id="wishesPage">
+        <div class="wishes-header">
+            <h1 class="wishes-title">🎉 新年快乐 🎉</h1>
+            <p class="friend-name">亲爱的 <span id="displayName"></span></p>
+        </div>
+        <div class="wishes-container" id="wishesContainer">
+            <!-- 祝福卡片将通过JS动态生成 -->
+        </div>
+        <button class="back-btn" id="backBtn">返回首页</button>
+    </div>
+
+    <!-- 分享弹窗 -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-modal-content">
+            <button class="close-modal-btn" id="closeModalBtn">✕</button>
+            <h2 class="share-modal-title">✨ 把这份祝福传递出去吧 ✨</h2>
+            <div class="share-url" id="shareUrl">antonia.happyforyou</div>
+            <div>
+                <button class="share-btn" id="copyBtn">📋 复制链接</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
